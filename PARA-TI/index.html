@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Para Mi Persona Especial 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #ff4d6d;
+    --secondary: #ff758c;
+    --paper: #f9f4e8;
+    --orbit-speed: 25s;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at center, #1a000d 0%, #000 100%);
+    color: white;
+}
+
+/* SOBRE */
+#scene1 {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s;
+}
+
+.envelope {
+    width: 90vw;
+    max-width: 350px;
+    height: 220px;
+    background: var(--secondary);
+    border-radius: 0 0 15px 15px;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 0;
+    border-left: 175px solid transparent;
+    border-right: 175px solid transparent;
+    border-top: 130px solid var(--primary);
+    transform-origin: top;
+    transition: .8s;
+}
+
+.envelope.open .flap { transform: rotateX(180deg); }
+
+.letter {
+    position: absolute;
+    bottom: 10px;
+    left: 5%;
+    width: 90%;
+    height: 180px;
+    background: var(--paper);
+    padding: 20px;
+    border-radius: 5px;
+    transition: .8s;
+    text-align: center;
+}
+
+.envelope.open .letter {
+    height: 350px;
+    transform: translateY(-180px);
+}
+
+.letter-content {
+    color: #444;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3rem;
+}
+
+#start-btn {
+    margin-top: 15px;
+    padding: 10px 25px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    display: none;
+}
+
+/* SISTEMA SOLAR */
+#solar-system {
+    display: none;
+    position: fixed;
+    inset: 0;
+    perspective: 2000px;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: 1.5s;
+}
+
+.sun {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,77,109,0.25) 0%, transparent 75%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sun-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    text-shadow: 0 0 15px var(--primary);
+}
+
+.orbit-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: rotateOrbit var(--orbit-speed) linear infinite;
+}
+
+.planet {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120px;
+    height: 160px;
+    margin-left: -60px;
+    margin-top: -80px;
+    cursor: pointer;
+}
+
+.planet img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 3px solid white;
+    animation: counterRotate var(--orbit-speed) linear infinite;
+}
+
+@keyframes rotateOrbit {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+}
+
+@keyframes counterRotate {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(-360deg); }
+}
+
+/* POSICIONES */
+.p1 { transform: rotateY(0deg) translateZ(350px); }
+.p2 { transform: rotateY(36deg) translateZ(350px); }
+.p3 { transform: rotateY(72deg) translateZ(350px); }
+.p4 { transform: rotateY(108deg) translateZ(350px); }
+.p5 { transform: rotateY(144deg) translateZ(350px); }
+.p6 { transform: rotateY(180deg) translateZ(350px); }
+.p7 { transform: rotateY(216deg) translateZ(350px); }
+.p8 { transform: rotateY(252deg) translateZ(350px); }
+.p9 { transform: rotateY(288deg) translateZ(350px); }
+.p10 { transform: rotateY(324deg) translateZ(350px); }
+
+/* MODAL */
+#modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    max-width: 400px;
+    text-align: center;
+}
+
+.modal-img {
+    width: 100%;
+    border-radius: 15px;
+    border: 4px solid white;
+}
+
+.modal-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--secondary);
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="Msc.mp4" type="audio/mpeg">
+</audio>
+
+<div id="scene1">
+    <div class="envelope" id="env">
+        <div class="flap"></div>
+        <div class="letter">
+            <div class="letter-content">
+                <p>Para ti… 💌</p>
+                <p style="font-size: 0.9em; margin-top: 10px;">
+                    No solo eres alguien especial, también eres esa amistad que quiero convertir en algo aún más bonito.
+                </p>
+                <button id="start-btn">Descubrir ✨</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="solar-system">
+    <div class="sun">
+        <div class="sun-text">Feliz San Valentín 💖</div>
+    </div>
+
+    <div class="orbit-container">
+        <div class="planet p1" onclick="openModal('img.naye1.jpeg','Nuestra amistad es mi lugar favorito.')"><img src="img.naye1.jpeg"></div>
+        <div class="planet p2" onclick="openModal('img.rosa.png','Eres la prueba de que las mejores historias empiezan con una amistad.')"><img src="img.rosa.png"></div>
+        <div class="planet p3" onclick="openModal('img.naye2.jpeg','Contigo todo es más bonito, incluso los días simples.')"><img src="img.naye2.jpeg"></div>
+        <div class="planet p4" onclick="openModal('img.rosa2.png','Si me dieran a elegir, siempre te elegiría a ti.')"><img src="img.rosa2.png"></div>
+        <div class="planet p5" onclick="openModal('img.naye3.jpeg','Gracias por estar, por reír conmigo y por existir.')"><img src="img.naye3.jpeg"></div>
+        <div class="planet p6" onclick="openModal('img.naye4.jpeg','Tu amistad es ese regalo que no sabía que necesitaba.')"><img src="img.naye4.jpeg"></div>
+        <div class="planet p7" onclick="openModal('img.naye5.jpeg','nunca olvides que eres una persona increíble.')"><img src="img.naye5.jpeg"></div>
+        <div class="planet p8" onclick="openModal('img.naye6.jpeg','No sé qué somos, pero sé que me encanta platicar contigo.')"><img src="img.naye6.jpeg"></div>
+        <div class="planet p9" onclick="openModal('img.oso.jpg','Eres esa persona que llegó sin avisar y se volvió importante.')"><img src="img.oso.jpg"></div>
+        <div class="planet p10" onclick="openModal('img.luna.jpg','Ojalá nuestra amistad sea el inicio de algo aún más especial.')"><img src="img.luna.jpg"></div>
+    </div>
+</div>
+
+<div id="modal" onclick="closeModal()">
+    <div class="modal-content">
+        <img id="modal-img" class="modal-img">
+        <div id="modal-text" class="modal-text"></div>
+    </div>
+</div>
+
+<script>
+const env = document.getElementById('env');
+const startBtn = document.getElementById('start-btn');
+const scene1 = document.getElementById('scene1');
+const solarSystem = document.getElementById('solar-system');
+const music = document.getElementById('music');
+
+env.onclick = () => {
+    env.classList.add('open');
+    setTimeout(() => startBtn.style.display = 'inline-block', 800);
+};
+
+startBtn.onclick = (e) => {
+    e.stopPropagation();
+    music.play().catch(() => {});
+    scene1.style.opacity = '0';
+    setTimeout(() => {
+        scene1.style.display = 'none';
+        solarSystem.style.display = 'flex';
+        setTimeout(() => solarSystem.style.opacity = '1', 100);
+    }, 1000);
+};
+
+const modal = document.getElementById('modal');
+const modalImg = document.getElementById('modal-img');
+const modalText = document.getElementById('modal-text');
+
+function openModal(imgSrc, text) {
+    modalImg.src = imgSrc;
+    modalText.innerText = text;
+    modal.style.display = 'flex';
+}
+
+function closeModal() {
+    modal.style.display = 'none';
+}
+</script>
+
+</body>
+</html>
